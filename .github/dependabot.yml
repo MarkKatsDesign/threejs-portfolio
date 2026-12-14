@@ -9,6 +9,12 @@ updates:
       interval: weekly
       day: monday
       timezone: Australia/Melbourne
+    # Only propose releases that are at least 3 days old, so a hijacked release is
+    # likely to be caught and pulled before it reaches a PR. 3 days is also
+    # Dependabot's default; it's set here so it's visible and stays the same if
+    # the default changes. Security fixes aren't delayed.
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
@@ -26,6 +32,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 3
     groups:
       actions:
         patterns: ["*"]

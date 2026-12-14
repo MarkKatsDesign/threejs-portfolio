@@ -71,6 +71,7 @@
 | `npm run build` | Build for production |
 | `npm run preview` | Preview production build |
 | `npm run lint` | Run ESLint code analysis |
+| `npm run test:smoke` | Open the production build in headless Chrome and check that all 3D scenes render without errors (run `npm run build` first; needs Google Chrome). Also runs in CI |
 
 ## 📁 Project Structure
 
