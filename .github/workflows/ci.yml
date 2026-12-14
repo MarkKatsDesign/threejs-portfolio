@@ -29,3 +29,13 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      # Opens the built site in headless Chrome (preinstalled on the runner) and
+      # checks that every 3D scene renders without errors.
+      - run: npm run test:smoke
+      - name: Upload smoke test screenshot
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-test-screenshot
+          path: test-results/
+          if-no-files-found: ignore
